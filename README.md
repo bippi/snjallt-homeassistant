@@ -3,7 +3,7 @@
 See and control your Snjallt.is hot tub controller from Home Assistant, over your home Wi-Fi.
 No cloud, no account, no password.
 
-[![Add to HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=einarlogie&repository=snjallt-homeassistant&category=integration)
+[![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=einarlogie&repository=snjallt-homeassistant&category=integration)
 [![Set up Snjallt.is](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=snjallt)
 
 ## What it does
@@ -26,11 +26,11 @@ phone page. Updates arrive live, with no polling delay.
 
 ## Install
 
-You need [HACS](https://hacs.xyz) installed.
-
-1. Click **Add to HACS** above, or in HACS add this repository as a custom repository of type
-   *Integration*.
-2. Install **Snjallt.is** and restart Home Assistant.
+1. Click **Open Marketplace repository** above. On Home Assistant 2026.11 or newer this opens the built-in
+   **Marketplace**; on older versions it opens [HACS](https://hacs.xyz), which you need to
+   install first. Adding a repository that is not in the catalog asks you to connect GitHub
+   once (read-only, with a code you confirm on github.com).
+2. Download **Snjallt.is** and restart Home Assistant.
 3. Your display should appear under **Settings > Devices & services** as *Discovered*. If it
    does not, click **Set up Snjallt.is** above and enter the display's IP address or
    `.local` name.
@@ -46,7 +46,7 @@ Home Assistant and the display must be on the same network.
 
 ## Uppsetning á íslensku
 
-Settu upp [HACS](https://hacs.xyz), smelltu á **Add to HACS** hér að ofan, settu upp
+Smelltu á **Open Marketplace repository** hér að ofan (opnar Marketplace í Home Assistant 2026.11 og nýrra), settu upp
 **Snjallt.is** og endurræstu Home Assistant. Skjárinn birtist þá undir **Settings > Devices &
 services**. Viðmótið í Home Assistant er á íslensku ef Home Assistant er stillt á íslensku.
 
@@ -55,4 +55,4 @@ services**. Viðmótið í Home Assistant er á íslensku ef Home Assistant er s
 1. Bump `version` in `custom_components/snjallt/manifest.json`.
 2. Commit, then tag with the same number: `git tag v0.1.1 && git push --tags`.
 3. The release workflow checks the tag, zips the integration and publishes a GitHub release,
-   which HACS offers as an update.
+   which the Marketplace (or HACS) offers as an update.
