@@ -20,5 +20,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # The icon goes to home-assistant/brands as a separate PR; drop this once it lands.
-          ignore: brands
