@@ -75,7 +75,8 @@ class SnjalltConfigFlow(ConfigFlow, domain=DOMAIN):
             identity = await self._identify(host, port)
         except SnjalltError:
             return self.async_abort(reason="cannot_connect")
-        if not identity.get("deviceId"):
+        # The advert is only a hint; the display's own answer must say it is one, as in the user step.
+        if identity.get("vendor") != "snjallt" or not identity.get("deviceId"):
             return self.async_abort(reason="not_a_display")
         await self.async_set_unique_id(identity["deviceId"])
         # A known display that moved (DHCP) just gets its address updated and reloaded.
