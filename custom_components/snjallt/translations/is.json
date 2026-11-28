@@ -1,0 +1,89 @@
+{
+  "config": {
+    "flow_title": "{name} ({manufacturer})",
+    "step": {
+      "user": {
+        "title": "Snjallt.is pottur",
+        "description": "Vistfang skjásins á þessu neti: pottur.local eða IP-tala hans. Skjárinn hafnar nafni frá beini, t.d. pottur.lan.",
+        "data": {
+          "host": "Vistfang",
+          "port": "Gátt"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Snjallt.is pottur fannst",
+        "description": "Bæta við {name} á {host}? Home Assistant fær sömu stjórn og sími á þessu Wi-Fi neti, þar á meðal að fylla og tæma."
+      }
+    },
+    "error": {
+      "cannot_connect": "Náði ekki sambandi við skjáinn.",
+      "host_refused": "Skjárinn hafnaði þessu nafni. Notaðu pottur.local eða IP-töluna.",
+      "not_a_display": "Þetta vistfang er ekki Snjallt.is skjár."
+    },
+    "abort": {
+      "already_configured": "Þessum skjá hefur þegar verið bætt við.",
+      "cannot_connect": "Náði ekki sambandi við skjáinn.",
+      "not_a_display": "Ekki Snjallt.is skjár."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "phase": {
+        "name": "Staða"
+      },
+      "pot_temperature": {
+        "name": "Pottahiti"
+      },
+      "flow_temperature": {
+        "name": "Flæðishiti"
+      },
+      "fill_started": {
+        "name": "Fylling hófst"
+      },
+      "last_fill_completed": {
+        "name": "Síðast fyllt"
+      }
+    },
+    "binary_sensor": {
+      "flow": {
+        "name": "Rennsli"
+      },
+      "reachable": {
+        "name": "Stýring tengd"
+      }
+    },
+    "number": {
+      "target": {
+        "name": "Óskahiti"
+      }
+    },
+    "button": {
+      "fylla": {
+        "name": "Fylla"
+      },
+      "taema": {
+        "name": "Tæma"
+      },
+      "stop": {
+        "name": "Stöðva flæði"
+      },
+      "acknowledge": {
+        "name": "Halda áfram / staðfesta"
+      },
+      "hita_nuna": {
+        "name": "Hita núna"
+      },
+      "hita_nuna_cancel": {
+        "name": "Hætta við hita núna"
+      }
+    }
+  },
+  "device": {
+    "hot": {
+      "name": "Heitur pottur"
+    },
+    "cold": {
+      "name": "Kaldur pottur"
+    }
+  }
+}

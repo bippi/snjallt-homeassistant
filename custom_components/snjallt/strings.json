@@ -1,0 +1,89 @@
+{
+  "config": {
+    "flow_title": "{name} ({manufacturer})",
+    "step": {
+      "user": {
+        "title": "Snjallt.is hot tub",
+        "description": "Address of the display on this network: pottur.local or its IP address. A router name such as pottur.lan is refused by the display.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Snjallt.is hot tub found",
+        "description": "Add {name} at {host}? Home Assistant gets the same controls as a phone on this Wi-Fi, including starting a fill or a drain."
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the display.",
+      "host_refused": "The display refused this name. Use pottur.local or the IP address.",
+      "not_a_display": "That address is not a Snjallt.is display."
+    },
+    "abort": {
+      "already_configured": "This display is already added.",
+      "cannot_connect": "Could not reach the display.",
+      "not_a_display": "Not a Snjallt.is display."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "phase": {
+        "name": "Phase"
+      },
+      "pot_temperature": {
+        "name": "Tub temperature"
+      },
+      "flow_temperature": {
+        "name": "Flow temperature"
+      },
+      "fill_started": {
+        "name": "Fill started"
+      },
+      "last_fill_completed": {
+        "name": "Last fill completed"
+      }
+    },
+    "binary_sensor": {
+      "flow": {
+        "name": "Water flowing"
+      },
+      "reachable": {
+        "name": "Controller connected"
+      }
+    },
+    "number": {
+      "target": {
+        "name": "Target temperature"
+      }
+    },
+    "button": {
+      "fylla": {
+        "name": "Fill"
+      },
+      "taema": {
+        "name": "Drain"
+      },
+      "stop": {
+        "name": "Stop flow"
+      },
+      "acknowledge": {
+        "name": "Continue / acknowledge"
+      },
+      "hita_nuna": {
+        "name": "Heat now"
+      },
+      "hita_nuna_cancel": {
+        "name": "Cancel heat now"
+      }
+    }
+  },
+  "device": {
+    "hot": {
+      "name": "Hot tub"
+    },
+    "cold": {
+      "name": "Cold tub"
+    }
+  }
+}
