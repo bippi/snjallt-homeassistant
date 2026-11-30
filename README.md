@@ -28,8 +28,8 @@ phone page. Updates arrive live, with no polling delay.
 
 1. Click **Open Marketplace repository** above. On Home Assistant 2026.11 or newer this opens the built-in
    **Marketplace**; on older versions it opens [HACS](https://hacs.xyz), which you need to
-   install first. Adding a repository that is not in the catalog asks you to connect GitHub
-   once (read-only, with a code you confirm on github.com).
+   install first. Snjallt.is is in the default catalog, so you can also just search for it
+   there.
 2. Download **Snjallt.is** and restart Home Assistant.
 3. Your display should appear under **Settings > Devices & services** as *Discovered*. If it
    does not, click **Set up Snjallt.is** above and enter the display's IP address or
