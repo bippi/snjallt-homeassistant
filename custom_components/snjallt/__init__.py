@@ -9,15 +9,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import SnjalltApi, SnjalltError
-from .const import DEFAULT_PORT, TUBS
+from .const import CONF_SHOW_DASHBOARD, DEFAULT_PORT, DEFAULT_SHOW_DASHBOARD, DOMAIN, TUBS
 from .coordinator import TubCoordinator
+from .dashboard import async_register_dashboard, async_unregister_dashboard
 
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.NUMBER, Platform.BUTTON]
 
@@ -65,8 +66,37 @@ async def async_setup_entry(hass: HomeAssistant, entry: SnjalltConfigEntry) -> b
         entry.async_on_unload(coordinator.stop_stream)
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    _async_update_dashboard(hass, joining=entry.entry_id)
+    # Changing the options (e.g. the dashboard) reloads the entry, which re-applies them.
+    entry.async_on_unload(entry.add_update_listener(_async_options_updated))
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: SnjalltConfigEntry) -> bool:
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unloaded:
+        _async_update_dashboard(hass, leaving=entry.entry_id)
+    return unloaded
+
+
+async def _async_options_updated(hass: HomeAssistant, entry: SnjalltConfigEntry) -> None:
+    await hass.config_entries.async_reload(entry.entry_id)
+
+
+def _async_update_dashboard(
+    hass: HomeAssistant, joining: str | None = None, leaving: str | None = None
+) -> None:
+    """The tub dashboard is in the sidebar while any loaded display has it turned on.
+
+    `joining` is the entry being set up right now (not LOADED yet), `leaving` the one unloading.
+    """
+    wanted = any(
+        other.entry_id != leaving
+        and (other.entry_id == joining or other.state is ConfigEntryState.LOADED)
+        and other.options.get(CONF_SHOW_DASHBOARD, DEFAULT_SHOW_DASHBOARD)
+        for other in hass.config_entries.async_entries(DOMAIN)
+    )
+    if wanted:
+        async_register_dashboard(hass)
+    else:
+        async_unregister_dashboard(hass)

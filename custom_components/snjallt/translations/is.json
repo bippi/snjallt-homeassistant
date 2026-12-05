@@ -7,12 +7,22 @@
         "description": "Vistfang skjásins á þessu neti: pottur.local eða IP-tala hans. Skjárinn hafnar nafni frá beini, t.d. pottur.lan.",
         "data": {
           "host": "Vistfang",
-          "port": "Gátt"
+          "port": "Gátt",
+          "show_dashboard": "Sýna pottamælaborð í hliðarstiku"
+        },
+        "data_description": {
+          "show_dashboard": "Tilbúið mælaborð með hita, óskahita, aðgerðum skjásins og sögu. Hver notandi getur samt falið það í sinni hliðarstiku."
         }
       },
       "zeroconf_confirm": {
         "title": "Snjallt.is pottur fannst",
-        "description": "Bæta við {name} á {host}? Home Assistant fær sömu stjórn og sími á þessu Wi-Fi neti, þar á meðal að fylla og tæma."
+        "description": "Bæta við {name} á {host}? Home Assistant fær sömu stjórn og sími á þessu Wi-Fi neti, þar á meðal að fylla og tæma.",
+        "data": {
+          "show_dashboard": "Sýna pottamælaborð í hliðarstiku"
+        },
+        "data_description": {
+          "show_dashboard": "Tilbúið mælaborð með hita, óskahita, aðgerðum skjásins og sögu. Hver notandi getur samt falið það í sinni hliðarstiku."
+        }
       }
     },
     "error": {
@@ -84,6 +94,19 @@
     },
     "cold": {
       "name": "Kaldur pottur"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stillingar Snjallt.is",
+        "data": {
+          "show_dashboard": "Sýna pottamælaborð í hliðarstiku"
+        },
+        "data_description": {
+          "show_dashboard": "Tilbúið mælaborð með hita, óskahita, aðgerðum skjásins og sögu. Hver notandi getur samt falið það í sinni hliðarstiku."
+        }
+      }
     }
   }
 }

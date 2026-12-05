@@ -15,3 +15,7 @@ POLL_INTERVAL_SECONDS = 30
 ACTIONS = ("fylla", "taema", "stop", "acknowledge", "hita_nuna", "hita_nuna_cancel")
 
 TUBS = ("hot", "cold")
+
+# Option: put the ready-made tub dashboard in the sidebar. On unless the user turns it off.
+CONF_SHOW_DASHBOARD = "show_dashboard"
+DEFAULT_SHOW_DASHBOARD = True

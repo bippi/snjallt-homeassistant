@@ -44,11 +44,32 @@ Home Assistant and the display must be on the same network.
 - If you add a second tub on the display later, reload the integration to see it.
 - Traffic is plain HTTP on your local network, the same as the display's phone page.
 
+## Dashboard
+
+Once a display is set up, **Hot tub** (*Pottur* when Home Assistant is in Icelandic) appears in
+the sidebar by itself. There is nothing to configure: it finds your tubs and shows, one tab per
+tub, the status as the display words it, tub and flow temperature, the target temperature with
++/− buttons, the display's actions (only when the display offers them, with a confirmation
+before fill and drain) and 24 hours of history.
+
+It is built fresh each time it opens, so renaming a tub or adding a second one just shows up.
+It never touches your own dashboards.
+
+It is on by default. Untick **Show the tub dashboard in the sidebar** when adding the display, or
+change it any time under **Settings > Devices & services > Snjallt.is > Configure** (⚙). Each
+user can also hide it from just their own sidebar, and it goes away when the integration is
+removed.
+
 ## Uppsetning á íslensku
 
 Smelltu á **Open Marketplace repository** hér að ofan (opnar Marketplace í Home Assistant 2026.11 og nýrra), settu upp
 **Snjallt.is** og endurræstu Home Assistant. Skjárinn birtist þá undir **Settings > Devices &
 services**. Viðmótið í Home Assistant er á íslensku ef Home Assistant er stillt á íslensku.
+
+**Mælaborð:** Þegar skjánum hefur verið bætt við birtist **Pottur** sjálfkrafa í hliðarstikunni,
+með flipa fyrir hvern pott: stöðu, hita, óskahita, aðgerðir og sögu. Það þarf ekkert að stilla.
+Viljirðu það ekki, taktu hakið úr **Sýna pottamælaborð í hliðarstiku** þegar skjánum er bætt við,
+eða breyttu því hvenær sem er undir **Stillingar > Tæki og þjónustur > Snjallt.is > Stilla** (⚙).
 
 ## Releasing
 

@@ -6,14 +6,22 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .api import SnjalltApi, SnjalltError, SnjalltRejected
-from .const import DEFAULT_PORT, DEFAULT_TITLE, DOMAIN, MANUFACTURER
+from .const import (
+    CONF_SHOW_DASHBOARD,
+    DEFAULT_PORT,
+    DEFAULT_SHOW_DASHBOARD,
+    DEFAULT_TITLE,
+    DOMAIN,
+    MANUFACTURER,
+)
 
+DASHBOARD_FIELD = {vol.Required(CONF_SHOW_DASHBOARD, default=DEFAULT_SHOW_DASHBOARD): bool}
 
 
 def _title(identity: dict[str, Any]) -> str:
@@ -23,6 +31,10 @@ def _title(identity: dict[str, Any]) -> str:
 
 class SnjalltConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
+
+    @staticmethod
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
+        return SnjalltOptionsFlow(config_entry)
 
     def __init__(self) -> None:
         self._host: str | None = None
@@ -53,6 +65,11 @@ class SnjalltConfigFlow(ConfigFlow, domain=DOMAIN):
                     return self.async_create_entry(
                         title=_title(identity),
                         data={CONF_HOST: host, CONF_PORT: port},
+                        options={
+                            CONF_SHOW_DASHBOARD: user_input.get(
+                                CONF_SHOW_DASHBOARD, DEFAULT_SHOW_DASHBOARD
+                            )
+                        },
                     )
         return self.async_show_form(
             step_id="user",
@@ -60,6 +77,7 @@ class SnjalltConfigFlow(ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_HOST, default="pottur.local"): str,
                     vol.Optional(CONF_PORT, default=DEFAULT_PORT): int,
+                    **DASHBOARD_FIELD,
                 }
             ),
             errors=errors,
@@ -91,10 +109,30 @@ class SnjalltConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         if user_input is not None:
             return self.async_create_entry(
-                title=self._name, data={CONF_HOST: self._host, CONF_PORT: self._port}
+                title=self._name,
+                data={CONF_HOST: self._host, CONF_PORT: self._port},
+                options={
+                    CONF_SHOW_DASHBOARD: user_input.get(CONF_SHOW_DASHBOARD, DEFAULT_SHOW_DASHBOARD)
+                },
             )
-        self._set_confirm_only()
         return self.async_show_form(
             step_id="zeroconf_confirm",
+            data_schema=vol.Schema(DASHBOARD_FIELD),
             description_placeholders={"name": self._name, "host": self._host or ""},
+        )
+
+
+class SnjalltOptionsFlow(OptionsFlow):
+    """Settings that can change after setup: whether the dashboard is in the sidebar."""
+
+    def __init__(self, config_entry: ConfigEntry) -> None:
+        self._entry = config_entry
+
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        if user_input is not None:
+            return self.async_create_entry(data={**self._entry.options, **user_input})
+        current = self._entry.options.get(CONF_SHOW_DASHBOARD, DEFAULT_SHOW_DASHBOARD)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema({vol.Required(CONF_SHOW_DASHBOARD, default=current): bool}),
         )

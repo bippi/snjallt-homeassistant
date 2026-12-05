@@ -7,12 +7,22 @@
         "description": "Address of the display on this network: pottur.local or its IP address. A router name such as pottur.lan is refused by the display.",
         "data": {
           "host": "Host",
-          "port": "Port"
+          "port": "Port",
+          "show_dashboard": "Show the tub dashboard in the sidebar"
+        },
+        "data_description": {
+          "show_dashboard": "A ready-made dashboard with temperatures, target, the display's actions and history. Each user can still hide it from their own sidebar."
         }
       },
       "zeroconf_confirm": {
         "title": "Snjallt.is hot tub found",
-        "description": "Add {name} at {host}? Home Assistant gets the same controls as a phone on this Wi-Fi, including starting a fill or a drain."
+        "description": "Add {name} at {host}? Home Assistant gets the same controls as a phone on this Wi-Fi, including starting a fill or a drain.",
+        "data": {
+          "show_dashboard": "Show the tub dashboard in the sidebar"
+        },
+        "data_description": {
+          "show_dashboard": "A ready-made dashboard with temperatures, target, the display's actions and history. Each user can still hide it from their own sidebar."
+        }
       }
     },
     "error": {
@@ -84,6 +94,19 @@
     },
     "cold": {
       "name": "Cold tub"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Snjallt.is settings",
+        "data": {
+          "show_dashboard": "Show the tub dashboard in the sidebar"
+        },
+        "data_description": {
+          "show_dashboard": "A ready-made dashboard with temperatures, target, the display's actions and history. Each user can still hide it from their own sidebar."
+        }
+      }
     }
   }
 }
